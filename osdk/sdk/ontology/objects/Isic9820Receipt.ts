@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SurveyOperation } from './SurveyOperation.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic9820SchemeEntry } from './Isic9820SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProgrammeHousehold {
+export namespace Isic9820Receipt {
   export type PropertyKeys =
-    | 'consentObtained'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enrolledAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'householdId'
-    | 'memberCount'
-    | 'regionCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly operations: SurveyOperation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9820SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentObtained'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentObtained: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace ProgrammeHousehold {
     /**
      *   property status: active
      *
-     *   display name: 'EnrolledAt'
-     */
-    readonly enrolledAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +70,39 @@ export namespace ProgrammeHousehold {
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly householdId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'ReceiptId'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace ProgrammeHousehold {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProgrammeHousehold, ProgrammeHousehold.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9820Receipt, Isic9820Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProgrammeHousehold.Props = keyof ProgrammeHousehold.Props,
-  > = $Osdk.Instance<ProgrammeHousehold, OPTIONS, K>;
+    K extends keyof Isic9820Receipt.Props = keyof Isic9820Receipt.Props,
+  > = $Osdk.Instance<Isic9820Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProgrammeHousehold.Props = keyof ProgrammeHousehold.Props,
+    K extends keyof Isic9820Receipt.Props = keyof Isic9820Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProgrammeHousehold extends $ObjectTypeDefinition {
+export interface Isic9820Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProgrammeHousehold';
-  primaryKeyApiName: 'householdId';
+  apiName: 'Isic9820Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProgrammeHousehold.ObjectSet;
-    props: ProgrammeHousehold.Props;
-    linksType: ProgrammeHousehold.Links;
-    strictProps: ProgrammeHousehold.StrictProps;
-    requiredProps: 'householdId';
-    apiName: 'ProgrammeHousehold';
-    description: 'A household enrolled in the time-use survey programme, representing the unit of observation for unpaid domestic and care work.';
-    displayName: 'Survey Household';
+    objectSet: Isic9820Receipt.ObjectSet;
+    props: Isic9820Receipt.Props;
+    linksType: Isic9820Receipt.Links;
+    strictProps: Isic9820Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9820Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9820.';
+    displayName: 'ISIC-9820 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface ProgrammeHousehold extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      operations: $ObjectMetadata.Link<SurveyOperation, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic9820SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'householdId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentObtained'
+       *   display name: 'CanonicalTargetId'
        */
-      consentObtained: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface ProgrammeHousehold extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnrolledAt'
-       */
-      enrolledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +205,39 @@ export interface ProgrammeHousehold extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdId'
+       *   display name: 'OntologyVerificationState'
        */
-      householdId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'ReceiptId'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface ProgrammeHousehold extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProgrammeHousehold';
+    rid: 'ri.Isic9820Receipt';
     status: 'ACTIVE';
-    titleProperty: 'householdId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProgrammeHousehold = {
+export const Isic9820Receipt = {
   type: 'object',
-  apiName: 'ProgrammeHousehold',
+  apiName: 'Isic9820Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'householdId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProgrammeHousehold',
+    rid: 'ri.Isic9820Receipt',
   },
-} satisfies ProgrammeHousehold & { internalDoNotUseMetadata: { rid: string } } as ProgrammeHousehold;
+} satisfies Isic9820Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9820Receipt;
